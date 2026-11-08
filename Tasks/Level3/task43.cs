@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using CSharpPracticum.Common;
@@ -46,7 +46,7 @@ namespace CSharpPracticum.Tasks.Level3
             }
             finally
             {
-                Console.WriteLine("завершено"); // порядок важен потомучто исключения обрабатываются сверху вниз
+                Console.WriteLine("завершено");
             }
         }
     }

@@ -1,4 +1,4 @@
-﻿using CSharpPracticum.Common;
+using CSharpPracticum.Common;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -21,6 +21,5 @@ namespace CSharpPracticum.Tasks.Level1
             Console.WriteLine("Hello, world!");
             Console.WriteLine(DateTime.Now.ToString("dd.MM.yyyy"));
         }
-        // строка для коммита
     }
 }

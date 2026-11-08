@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using CSharpPracticum.Common;
@@ -21,7 +21,7 @@ namespace CSharpPracticum.Tasks.Level1
             {
                 for (int j = 1; j <= 10; j++)
                 {
-                    Console.Write($"{i * j, 2} | "); // shift + \
+                    Console.Write($"{i * j, 2} | ");
                 }
                 Console.WriteLine();
                 Console.WriteLine(new string('-', 50));

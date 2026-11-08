@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Diagnostics;
 using System.Text;
@@ -37,7 +37,7 @@ namespace CSharpPracticum.Tasks.Level2
             }
             string str2 = sb.ToString();
             sw.Stop();
-            Console.WriteLine(sw.ElapsedMilliseconds); // стрингбилдер изменяемый, сам стринг неизменяемый и при += он каждый раз перезапмсывается используется старые данные
+            Console.WriteLine(sw.ElapsedMilliseconds);
         }
     }
 }

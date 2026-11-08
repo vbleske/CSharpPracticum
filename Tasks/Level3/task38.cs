@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Text;
 using System.Diagnostics;
@@ -34,7 +34,7 @@ namespace CSharpPracticum.Tasks.Level3
             var node = linked.Find(linked.Count / 2);
             for (int i = 0; i < inserts; i++) linked.AddBefore(node, -1);
             sw.Stop();
-            Console.WriteLine($"LinkedList вставка: {sw.ElapsedMilliseconds} мс"); // лист сдвигает все элементы линкедлист меняет ссылки
+            Console.WriteLine($"LinkedList вставка: {sw.ElapsedMilliseconds} мс");
         }
     }
 }

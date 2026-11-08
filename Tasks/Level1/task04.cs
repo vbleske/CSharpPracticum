@@ -1,4 +1,4 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using System.Runtime.InteropServices;
 using System.Text;
@@ -27,6 +27,5 @@ namespace CSharpPracticum.Tasks.Level1
             bool result2 = result % 2 == 0 ? true : false;
             Console.WriteLine($"Второй способ: {result2}");
         }
-        // не реализовал отдельными методами, проглядел
     }
 }

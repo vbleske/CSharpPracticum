@@ -1,0 +1,62 @@
+<Window x:Class="PersonalDataBank.MainWindow"
+ xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+ xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+ Title="Личный банк — учет личных данных" Width="1180" Height="740" MinWidth="950" MinHeight="600" WindowStartupLocation="CenterScreen">
+ <Grid Margin="28">
+  <Grid.RowDefinitions>
+   <RowDefinition Height="Auto"/><RowDefinition Height="Auto"/><RowDefinition Height="Auto"/>
+   <RowDefinition Height="*"/><RowDefinition Height="Auto"/>
+  </Grid.RowDefinitions>
+  <Border Background="#163A69" CornerRadius="10" Padding="24,18" Margin="0,0,0,20">
+   <StackPanel>
+    <TextBlock Text="ЛИЧНЫЙ БАНК / КЛИЕНТЫ" Foreground="#AFCDF8" FontSize="12"/>
+    <TextBlock Text="Учет личных данных" Foreground="White" FontSize="28" FontWeight="SemiBold" Margin="0,4,0,4"/>
+    <TextBlock Text="Учебное приложение • карточки клиентов и контактные данные" Foreground="#D6E5FA"/>
+   </StackPanel>
+  </Border>
+  <Grid Grid.Row="1" Margin="0,0,0,16">
+   <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="180"/><ColumnDefinition Width="Auto"/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+   <StackPanel Margin="0,0,12,0">
+    <TextBlock Text="Поиск по ФИО, телефону, email или номеру клиента" Margin="0,0,0,6"/>
+    <TextBox x:Name="SearchBox" KeyDown="Search_KeyDown" AutomationProperties.Name="Поиск клиентов"/>
+   </StackPanel>
+   <StackPanel Grid.Column="1" Margin="0,0,12,0">
+    <TextBlock Text="Статус" Margin="0,0,0,6"/>
+    <ComboBox x:Name="StatusFilter" DisplayMemberPath="Name" SelectedValuePath="Id" SelectionChanged="Filter_Changed" AutomationProperties.Name="Фильтр по статусу"/>
+   </StackPanel>
+   <Button Grid.Column="2" Content="Найти" Click="Search_Click" VerticalAlignment="Bottom"/>
+   <Button Grid.Column="3" Content="Сбросить" Click="Reset_Click" VerticalAlignment="Bottom" Margin="0"/>
+  </Grid>
+  <DockPanel Grid.Row="2" Margin="0,0,0,14">
+   <TextBlock x:Name="CountText" DockPanel.Dock="Right" VerticalAlignment="Center" Foreground="#52647C"/>
+   <StackPanel Orientation="Horizontal">
+    <Button Content="+ Добавить клиента" Style="{StaticResource PrimaryButton}" Click="Add_Click"/>
+    <Button x:Name="EditButton" Content="Изменить" IsEnabled="False" Click="Edit_Click"/>
+    <Button x:Name="DeleteButton" Content="Удалить" IsEnabled="False" Click="Delete_Click"/>
+    <Button Content="Обновить" Click="Refresh_Click"/>
+   </StackPanel>
+  </DockPanel>
+  <Grid Grid.Row="3">
+   <DataGrid x:Name="ClientsGrid" AutoGenerateColumns="False" IsReadOnly="True" CanUserAddRows="False"
+    SelectionMode="Single" SelectionUnit="FullRow" HeadersVisibility="Column" RowHeight="44" ColumnHeaderHeight="40"
+    Background="White" BorderBrush="#D5DFEB" GridLinesVisibility="Horizontal" HorizontalGridLinesBrush="#EDF1F7"
+    AlternatingRowBackground="#F8FAFD" SelectionChanged="Client_SelectionChanged" MouseDoubleClick="Client_DoubleClick">
+    <DataGrid.Columns>
+     <DataGridTextColumn Header="Номер" Binding="{Binding ClientNumber}" Width="105"/>
+     <DataGridTextColumn Header="ФИО" Binding="{Binding FullName}" Width="2*" MinWidth="180"/>
+     <DataGridTextColumn Header="Дата рождения" Binding="{Binding BirthDate, StringFormat=dd.MM.yyyy}" Width="125"/>
+     <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="140"/>
+     <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="*" MinWidth="130"/>
+     <DataGridTextColumn Header="Статус" Binding="{Binding StatusName}" Width="105"/>
+    </DataGrid.Columns>
+   </DataGrid>
+   <Border x:Name="EmptyHint" Background="White" Padding="25" HorizontalAlignment="Center" VerticalAlignment="Center" IsHitTestVisible="False">
+    <TextBlock x:Name="EmptyText" TextAlignment="Center" TextWrapping="Wrap" Foreground="#52647C"/>
+   </Border>
+  </Grid>
+  <StackPanel Grid.Row="4" Margin="0,14,0,0">
+   <TextBlock x:Name="StatusText" Text="Добавьте клиента или выберите карточку для изменения." TextWrapping="Wrap"/>
+   <TextBlock x:Name="DatabaseText" Foreground="#68788D" FontSize="11" Margin="0,6,0,0" TextWrapping="Wrap"/>
+  </StackPanel>
+ </Grid>
+</Window>
